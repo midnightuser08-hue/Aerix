@@ -1,0 +1,40 @@
+name: Aerix
+options:
+  bundleIdPrefix: com.aerix
+targets:
+  Aerix:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: cpp/engine
+      - path: cpp/ios
+    info:
+      path: cpp/ios/Info.plist
+      properties:
+        CFBundleDisplayName: Aerix
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        LSApplicationQueriesSchemes:
+          - standoff2
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.aerix.remaster
+        PRODUCT_NAME: Aerix
+        CLANG_CXX_LANGUAGE_STANDARD: gnu++17
+        CLANG_ENABLE_OBJC_ARC: YES
+        ENABLE_BITCODE: NO
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGN_IDENTITY: ""
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1"
+    dependencies:
+      - sdk: Metal.framework
+      - sdk: QuartzCore.framework
+      - sdk: UIKit.framework
+      - sdk: Foundation.framework
+      - sdk: Security.framework
